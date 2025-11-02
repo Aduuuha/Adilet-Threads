@@ -1,0 +1,197 @@
+<!-- Page Header -->
+<div class="flex justify-between items-center mb-6">
+    <div>
+        <h2 class="text-2xl font-bold text-gray-800">Session Management</h2>
+        <p class="text-gray-600 mt-1">Monitor user sessions and activity</p>
+    </div>
+</div>
+
+<!-- Session Stats -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+    <div class="bg-white rounded-lg shadow p-6">
+        <div class="flex items-center">
+            <div class="flex-shrink-0">
+                <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
+                    <i class="fas fa-clock text-white text-sm"></i>
+                </div>
+            </div>
+            <div class="ml-4">
+                <h3 class="text-lg font-semibold text-gray-800">Total Sessions</h3>
+                <p class="text-2xl font-bold text-blue-600"><%= stats.total %></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow p-6">
+        <div class="flex items-center">
+            <div class="flex-shrink-0">
+                <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center">
+                    <i class="fas fa-circle text-white text-sm"></i>
+                </div>
+            </div>
+            <div class="ml-4">
+                <h3 class="text-lg font-semibold text-gray-800">Active Sessions</h3>
+                <p class="text-2xl font-bold text-green-600"><%= stats.active %></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow p-6">
+        <div class="flex items-center">
+            <div class="flex-shrink-0">
+                <div class="w-8 h-8 bg-yellow-500 rounded-full flex items-center justify-center">
+                    <i class="fas fa-calendar-day text-white text-sm"></i>
+                </div>
+            </div>
+            <div class="ml-4">
+                <h3 class="text-lg font-semibold text-gray-800">Last 24h</h3>
+                <p class="text-2xl font-bold text-yellow-600"><%= stats.last24Hours %></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow p-6">
+        <div class="flex items-center">
+            <div class="flex-shrink-0">
+                <div class="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center">
+                    <i class="fas fa-calendar-week text-white text-sm"></i>
+                </div>
+            </div>
+            <div class="ml-4">
+                <h3 class="text-lg font-semibold text-gray-800">Last 7 days</h3>
+                <p class="text-2xl font-bold text-purple-600"><%= stats.last7Days %></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Sessions Table -->
+<div class="bg-white rounded-lg shadow overflow-hidden">
+    <div class="px-6 py-4 border-b border-gray-200">
+        <h3 class="text-lg font-semibold text-gray-800">Recent Sessions</h3>
+    </div>
+    
+    <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-50">
+                <tr>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">User</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Device Info</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Location</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Login Time</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Last Activity</th>
+                </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-gray-200">
+                <% if (sessions.length === 0) { %>
+                    <tr>
+                        <td colspan="6" class="px-6 py-8 text-center text-gray-500">
+                            <i class="fas fa-clock text-3xl mb-2 text-gray-300"></i>
+                            <p>No sessions found</p>
+                        </td>
+                    </tr>
+                <% } else { %>
+                    <% sessions.forEach(session => { %>
+                        <tr class="hover:bg-gray-50">
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <% if (session.isActive) { %>
+                                    <div class="flex items-center">
+                                        <span class="w-2 h-2 bg-green-500 rounded-full mr-2"></span>
+                                        <span class="text-sm font-medium text-green-700">Active</span>
+                                    </div>
+                                <% } else { %>
+                                    <div class="flex items-center">
+                                        <span class="w-2 h-2 bg-gray-400 rounded-full mr-2"></span>
+                                        <span class="text-sm font-medium text-gray-500">Inactive</span>
+                                    </div>
+                                <% } %>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm font-medium text-gray-900">User #<%= session.userId %></div>
+                                <div class="text-sm text-gray-500 font-mono"><%= session.sessionId.substring(0, 8) %>...</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm text-gray-900">
+                                    <% if (session.device === 'Mobile') { %>
+                                        <i class="fas fa-mobile-alt mr-1 text-green-500"></i>
+                                    <% } else if (session.device === 'Tablet') { %>
+                                        <i class="fas fa-tablet-alt mr-1 text-blue-500"></i>
+                                    <% } else { %>
+                                        <i class="fas fa-desktop mr-1 text-purple-500"></i>
+                                    <% } %>
+                                    <%= session.device %>
+                                </div>
+                                <div class="text-sm text-gray-500"><%= session.browser %></div>
+                                <div class="text-sm text-gray-500"><%= session.os %></div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm text-gray-900">
+                                    <i class="fas fa-globe mr-1 text-blue-500"></i>
+                                    <%= session.country %>
+                                </div>
+                                <div class="text-xs text-gray-500 font-mono"><%= session.ipAddress %></div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                <%= new Date(session.loginTime).toLocaleDateString() %>
+                                <br>
+                                <span class="text-xs"><%= new Date(session.loginTime).toLocaleTimeString() %></span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                <% if (session.lastActivity) { %>
+                                    <%= new Date(session.lastActivity).toLocaleDateString() %>
+                                    <br>
+                                    <span class="text-xs"><%= new Date(session.lastActivity).toLocaleTimeString() %></span>
+                                <% } else { %>
+                                    <span class="text-gray-400">N/A</span>
+                                <% } %>
+                            </td>
+                        </tr>
+                    <% }); %>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    <% if (pagination && pagination.hasNext) { %>
+        <div class="bg-white px-4 py-3 border-t border-gray-200 sm:px-6">
+            <div class="flex justify-between items-center">
+                <div class="text-sm text-gray-700">
+                    Showing recent sessions
+                </div>
+                <div class="flex space-x-1">
+                    <% if (pagination.page > 1) { %>
+                        <a href="?page=<%= pagination.page - 1 %>" 
+                           class="px-3 py-2 bg-white border border-gray-300 text-gray-500 hover:bg-gray-50 rounded-md transition-colors">
+                            Previous
+                        </a>
+                    <% } %>
+                    
+                    <% if (pagination.hasNext) { %>
+                        <a href="?page=<%= pagination.page + 1 %>" 
+                           class="px-3 py-2 bg-white border border-gray-300 text-gray-500 hover:bg-gray-50 rounded-md transition-colors">
+                            Next
+                        </a>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    <% } %>
+</div>
+
+<!-- Auto-refresh -->
+<div class="mt-6 text-center">
+    <button onclick="location.reload()" 
+            class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors">
+        <i class="fas fa-sync-alt mr-2"></i>
+        Refresh Sessions
+    </button>
+</div>
+
+<script>
+    // Auto-refresh every 30 seconds
+    setInterval(() => {
+        location.reload();
+    }, 30000);
+</script>

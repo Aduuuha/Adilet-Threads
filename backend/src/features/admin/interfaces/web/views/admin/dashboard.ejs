@@ -1,0 +1,173 @@
+<!-- Stats Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <!-- Total Users -->
+    <div class="bg-white rounded-lg shadow p-6">
+        <div class="flex items-center">
+            <div class="flex-shrink-0">
+                <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
+                    <i class="fas fa-users text-white text-sm"></i>
+                </div>
+            </div>
+            <div class="ml-4">
+                <h3 class="text-lg font-semibold text-gray-800">Total Users</h3>
+                <p class="text-2xl font-bold text-blue-600"><%= userStats.total %></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Active Users -->
+    <div class="bg-white rounded-lg shadow p-6">
+        <div class="flex items-center">
+            <div class="flex-shrink-0">
+                <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center">
+                    <i class="fas fa-user-check text-white text-sm"></i>
+                </div>
+            </div>
+            <div class="ml-4">
+                <h3 class="text-lg font-semibold text-gray-800">Active Users</h3>
+                <p class="text-2xl font-bold text-green-600"><%= userStats.active %></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Blocked Users -->
+    <div class="bg-white rounded-lg shadow p-6">
+        <div class="flex items-center">
+            <div class="flex-shrink-0">
+                <div class="w-8 h-8 bg-red-500 rounded-full flex items-center justify-center">
+                    <i class="fas fa-user-slash text-white text-sm"></i>
+                </div>
+            </div>
+            <div class="ml-4">
+                <h3 class="text-lg font-semibold text-gray-800">Blocked Users</h3>
+                <p class="text-2xl font-bold text-red-600"><%= userStats.blocked %></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Active Sessions -->
+    <div class="bg-white rounded-lg shadow p-6">
+        <div class="flex items-center">
+            <div class="flex-shrink-0">
+                <div class="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center">
+                    <i class="fas fa-clock text-white text-sm"></i>
+                </div>
+            </div>
+            <div class="ml-4">
+                <h3 class="text-lg font-semibold text-gray-800">Active Sessions</h3>
+                <p class="text-2xl font-bold text-purple-600"><%= sessionStats.totalActiveSessions %></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Charts Row -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+    <!-- Top Countries -->
+    <div class="bg-white rounded-lg shadow p-6">
+        <h3 class="text-lg font-semibold text-gray-800 mb-4">
+            <i class="fas fa-globe mr-2 text-blue-500"></i>
+            Top Countries
+        </h3>
+        <% if (sessionStats.topCountries && sessionStats.topCountries.length > 0) { %>
+            <div class="space-y-3">
+                <% sessionStats.topCountries.forEach(country => { %>
+                    <div class="flex items-center justify-between">
+                        <span class="text-gray-600"><%= country.name %></span>
+                        <div class="flex items-center space-x-2">
+                            <div class="w-16 bg-gray-200 rounded-full h-2">
+                                <div class="bg-blue-500 h-2 rounded-full" style="width: <%= Math.min(100, (country.count / sessionStats.topCountries[0].count) * 100) %>%"></div>
+                            </div>
+                            <span class="text-sm font-medium text-gray-800"><%= country.count %></span>
+                        </div>
+                    </div>
+                <% }); %>
+            </div>
+        <% } else { %>
+            <p class="text-gray-500 text-center py-4">No session data available</p>
+        <% } %>
+    </div>
+
+    <!-- Device Types -->
+    <div class="bg-white rounded-lg shadow p-6">
+        <h3 class="text-lg font-semibold text-gray-800 mb-4">
+            <i class="fas fa-mobile-alt mr-2 text-green-500"></i>
+            Device Types
+        </h3>
+        <% if (sessionStats.topDevices && sessionStats.topDevices.length > 0) { %>
+            <div class="space-y-3">
+                <% sessionStats.topDevices.forEach(device => { %>
+                    <div class="flex items-center justify-between">
+                        <span class="text-gray-600">
+                            <% if (device.name === 'Mobile') { %>
+                                <i class="fas fa-mobile-alt mr-1 text-green-500"></i>
+                            <% } else if (device.name === 'Tablet') { %>
+                                <i class="fas fa-tablet-alt mr-1 text-blue-500"></i>
+                            <% } else { %>
+                                <i class="fas fa-desktop mr-1 text-purple-500"></i>
+                            <% } %>
+                            <%= device.name %>
+                        </span>
+                        <div class="flex items-center space-x-2">
+                            <div class="w-16 bg-gray-200 rounded-full h-2">
+                                <div class="bg-green-500 h-2 rounded-full" style="width: <%= Math.min(100, (device.count / sessionStats.topDevices[0].count) * 100) %>%"></div>
+                            </div>
+                            <span class="text-sm font-medium text-gray-800"><%= device.count %></span>
+                        </div>
+                    </div>
+                <% }); %>
+            </div>
+        <% } else { %>
+            <p class="text-gray-500 text-center py-4">No device data available</p>
+        <% } %>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="bg-white rounded-lg shadow p-6">
+    <h3 class="text-lg font-semibold text-gray-800 mb-4">
+        <i class="fas fa-bolt mr-2 text-yellow-500"></i>
+        Quick Actions
+    </h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <a href="/admin/users" class="flex items-center p-4 bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors group">
+            <div class="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center group-hover:bg-blue-600 transition-colors">
+                <i class="fas fa-users text-white"></i>
+            </div>
+            <div class="ml-3">
+                <p class="text-sm font-medium text-gray-900">Manage Users</p>
+                <p class="text-xs text-gray-500">View and edit users</p>
+            </div>
+        </a>
+
+        <a href="/admin/sessions" class="flex items-center p-4 bg-green-50 hover:bg-green-100 rounded-lg transition-colors group">
+            <div class="w-10 h-10 bg-green-500 rounded-lg flex items-center justify-center group-hover:bg-green-600 transition-colors">
+                <i class="fas fa-clock text-white"></i>
+            </div>
+            <div class="ml-3">
+                <p class="text-sm font-medium text-gray-900">View Sessions</p>
+                <p class="text-xs text-gray-500">Monitor user activity</p>
+            </div>
+        </a>
+
+        <a href="/api-docs" target="_blank" class="flex items-center p-4 bg-purple-50 hover:bg-purple-100 rounded-lg transition-colors group">
+            <div class="w-10 h-10 bg-purple-500 rounded-lg flex items-center justify-center group-hover:bg-purple-600 transition-colors">
+                <i class="fas fa-book text-white"></i>
+            </div>
+            <div class="ml-3">
+                <p class="text-sm font-medium text-gray-900">API Docs</p>
+                <p class="text-xs text-gray-500">View API documentation</p>
+            </div>
+        </a>
+
+        <button onclick="location.reload()" class="flex items-center p-4 bg-gray-50 hover:bg-gray-100 rounded-lg transition-colors group">
+            <div class="w-10 h-10 bg-gray-500 rounded-lg flex items-center justify-center group-hover:bg-gray-600 transition-colors">
+                <i class="fas fa-sync-alt text-white"></i>
+            </div>
+            <div class="ml-3">
+                <p class="text-sm font-medium text-gray-900">Refresh Data</p>
+                <p class="text-xs text-gray-500">Update statistics</p>
+            </div>
+        </button>
+    </div>
+</div>
