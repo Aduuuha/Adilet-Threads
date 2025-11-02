@@ -7,6 +7,8 @@ const {
   AuthRateLimitMiddleware 
 } = require('../../middleware/authMiddleware');
 
+const {} = require('.')
+
 /**
  * Infrastructure Module
  * Provides database and basic infrastructure dependencies
